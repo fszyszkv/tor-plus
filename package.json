@@ -1,0 +1,55 @@
+{
+  "name": "tor-plus",
+  "version": "1.0.0",
+  "description": "Anonimowa przegladarka bez cookies z wbudowanym Tor, Proxy i VPN",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.torplus.browser",
+    "productName": "Tor-Plus",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!bin/**",
+      "!dist/**",
+      "!.github/**"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      }
+    ],
+    "win": {
+      "icon": "logo-nobg.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Tor-Plus"
+    }
+  },
+  "dependencies": {
+    "@brave/nala": "^1.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
