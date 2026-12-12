@@ -24,9 +24,14 @@ jobs:
           cache: 'npm'
 
       - name: Zainstaluj zaleznosci
-        run: npm ci
+        run: npm install
 
-      - name: Zbuduj .exe i opublikuj w GitHub Releases
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win --publish always
+      - name: Zbuduj pliki .exe
+        run: npm run dist
+
+      - name: Opublikuj .exe w GitHub Releases
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            dist/*.exe
